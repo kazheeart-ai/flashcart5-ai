@@ -1,0 +1,601 @@
+<!doctype html>
+<html lang="fa" dir="rtl" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>چشم کارگردان - جادوی فضا و زمان</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <style>
+        body {
+            box-sizing: border-box;
+        }
+        
+        @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700&display=swap');
+        
+        * {
+            font-family: 'Vazirmatn', sans-serif;
+        }
+        
+        .glassmorphism {
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #883cf4 0%, #5e22b3 100%);
+        }
+        
+        .flip-card {
+            perspective: 1000px;
+            cursor: pointer;
+        }
+        
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+        
+        .flip-card.flipped .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+        
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 24px;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .flip-card-front {
+            color: white;
+        }
+        
+        .flip-card-back {
+            background: white;
+            transform: rotateY(180deg);
+            overflow-y: auto;
+            justify-content: flex-start;
+            align-items: flex-start;
+            text-align: right;
+        }
+        
+        .try-box {
+            background: linear-gradient(135deg, rgba(136, 60, 244, 0.1) 0%, rgba(94, 34, 179, 0.1) 100%);
+            border-right: 4px solid #883cf4;
+            padding: 1rem;
+            border-radius: 12px;
+            margin-top: 1rem;
+        }
+        
+        .quiz-option {
+            transition: all 0.3s ease;
+        }
+        
+        .quiz-option:hover {
+            transform: translateX(-5px);
+        }
+        
+        .quiz-option.correct {
+            background: linear-gradient(135deg, rgba(34, 197, 94, 0.2) 0%, rgba(22, 163, 74, 0.2) 100%);
+            border-color: #22c55e;
+        }
+        
+        .quiz-option.incorrect {
+            background: linear-gradient(135deg, rgba(239, 68, 68, 0.2) 0%, rgba(220, 38, 38, 0.2) 100%);
+            border-color: #ef4444;
+        }
+    </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full w-full overflow-auto" style="background-color: #f3f3f3;">
+  <div class="w-full min-h-full"><!-- Landing Page -->
+   <div id="landing-page" class="w-full min-h-full flex flex-col items-center justify-center p-6">
+    <div class="glassmorphism rounded-3xl p-8 max-w-md w-full text-center shadow-2xl">
+     <div class="gradient-bg rounded-full w-24 h-24 mx-auto mb-6 flex items-center justify-center"><i class="fas fa-magic text-white text-4xl"></i>
+     </div>
+     <h1 id="main-title" class="text-4xl font-bold mb-3" style="color: #5e22b3;">چشم کارگردان</h1>
+     <p id="subtitle" class="text-lg mb-6 text-gray-700">جلسه پنجم: جادوی فضا، زمان و استایل</p><button id="flashcard-btn" class="w-full gradient-bg text-white py-4 px-6 rounded-2xl font-semibold mb-4 shadow-lg hover:shadow-xl transition-all transform hover:scale-105"> <i class="fas fa-layer-group ml-2"></i> <span id="flashcard-button-text">فلش‌کارت‌ها</span> </button> <button id="quiz-btn" class="w-full bg-white text-purple-700 py-4 px-6 rounded-2xl font-semibold shadow-lg hover:shadow-xl transition-all transform hover:scale-105 border-2 border-purple-300"> <i class="fas fa-brain ml-2"></i> <span id="quiz-button-text">آزمون سخت</span> </button>
+     <div class="mt-8 pt-6 border-t border-gray-300">
+      <div class="flex justify-center items-center gap-6"><a href="https://www.instagram.com/kazheeart/" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 text-gray-700 hover:text-purple-600 transition-colors"> <i class="fab fa-instagram text-2xl"></i> <span class="text-sm font-medium">@kazheeart</span> </a> <a href="https://t.me/kazheeart" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 text-gray-700 hover:text-purple-600 transition-colors"> <i class="fab fa-telegram text-2xl"></i> <span class="text-sm font-medium">@kazheeart</span> </a>
+      </div>
+     </div>
+    </div>
+   </div><!-- Flashcards Page -->
+   <div id="flashcards-page" class="w-full min-h-full p-6 hidden">
+    <div class="max-w-4xl mx-auto">
+     <div class="flex justify-between items-center mb-6"><button id="back-from-flashcards" class="glassmorphism px-4 py-2 rounded-xl text-purple-700 font-semibold"> <i class="fas fa-arrow-right ml-2"></i> بازگشت </button>
+      <h2 class="text-2xl font-bold text-purple-700">فلش‌کارت‌ها</h2>
+     </div>
+     <div id="flashcard-container" class="grid grid-cols-1 md:grid-cols-2 gap-6"><!-- Flashcards will be generated here -->
+     </div>
+     <div class="text-center mt-8 glassmorphism rounded-2xl p-4">
+      <p class="text-sm font-medium text-gray-700 mb-3">kazheeart</p>
+      <div class="flex justify-center items-center gap-6"><a href="https://www.instagram.com/kazheeart/" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 text-gray-700 hover:text-purple-600 transition-colors"> <i class="fab fa-instagram text-xl"></i> <span class="text-sm font-medium">@kazheeart</span> </a> <a href="https://t.me/kazheeart" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 text-gray-700 hover:text-purple-600 transition-colors"> <i class="fab fa-telegram text-xl"></i> <span class="text-sm font-medium">@kazheeart</span> </a>
+      </div>
+     </div>
+    </div>
+   </div><!-- Quiz Page -->
+   <div id="quiz-page" class="w-full min-h-full p-6 hidden">
+    <div class="max-w-2xl mx-auto">
+     <div class="flex justify-between items-center mb-6"><button id="back-from-quiz" class="glassmorphism px-4 py-2 rounded-xl text-purple-700 font-semibold"> <i class="fas fa-arrow-right ml-2"></i> بازگشت </button>
+      <h2 class="text-2xl font-bold text-purple-700">آزمون سخت</h2>
+     </div>
+     <div id="quiz-container" class="glassmorphism rounded-3xl p-6 mb-6">
+      <div class="mb-4 flex justify-between items-center"><span id="quiz-progress" class="text-sm font-semibold text-purple-700">سوال 1 از 20</span> <span id="quiz-score" class="text-sm font-semibold text-purple-700">امتیاز: 0</span>
+      </div>
+      <h3 id="quiz-question" class="text-xl font-bold mb-6 text-gray-800"></h3>
+      <div id="quiz-options" class="space-y-3"><!-- Options will be generated here -->
+      </div><button id="next-question" class="w-full gradient-bg text-white py-3 px-6 rounded-xl font-semibold mt-6 hidden"> سوال بعدی <i class="fas fa-arrow-left mr-2"></i> </button>
+     </div>
+     <div id="quiz-result" class="glassmorphism rounded-3xl p-8 text-center hidden">
+      <div class="gradient-bg rounded-full w-20 h-20 mx-auto mb-4 flex items-center justify-center"><i class="fas fa-trophy text-white text-3xl"></i>
+      </div>
+      <h3 class="text-2xl font-bold mb-3 text-purple-700">آزمون تمام شد!</h3>
+      <p id="final-score" class="text-4xl font-bold mb-4 text-purple-600"></p>
+      <p class="text-gray-600 mb-6">از 20 سوال</p><button id="restart-quiz" class="gradient-bg text-white py-3 px-8 rounded-xl font-semibold"> <i class="fas fa-redo ml-2"></i> شروع دوباره </button>
+     </div>
+     <div class="text-center mt-6 glassmorphism rounded-2xl p-4">
+      <p class="text-sm font-medium text-gray-700 mb-3">kazheeart</p>
+      <div class="flex justify-center items-center gap-6"><a href="https://www.instagram.com/kazheeart/" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 text-gray-700 hover:text-purple-600 transition-colors"> <i class="fab fa-instagram text-xl"></i> <span class="text-sm font-medium">@kazheeart</span> </a> <a href="https://t.me/kazheeart" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 text-gray-700 hover:text-purple-600 transition-colors"> <i class="fab fa-telegram text-xl"></i> <span class="text-sm font-medium">@kazheeart</span> </a>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+  <script>
+        const defaultConfig = {
+            main_title: "چشم کارگردان",
+            subtitle: "جلسه پنجم: جادوی فضا، زمان و استایل",
+            flashcard_button: "فلش‌کارت‌ها",
+            quiz_button: "آزمون سخت",
+            primary_color: "#883cf4",
+            secondary_color: "#5e22b3",
+            background_color: "#f3f3f3",
+            text_color: "#374151",
+            surface_color: "#ffffff"
+        };
+
+        const flashcardsData = [
+            {
+                id: 1,
+                title: "Golden Hour",
+                faTitle: "ساعت طلایی (Golden Hour)",
+                icon: "fa-sun",
+                keywords: "Golden hour, Sunset lighting, Warm sun rays",
+                text: "نور گرم و نارنجی خورشید در لحظات کوتاه طلوع یا غروب.",
+                psych: "حس گرما، امید، زیبایی و نوستالژی. محبوب‌ترین نور برای عکاسی.",
+                prompt: "نمای حماسی از یک درخت در دشت آفریقا، ساعت طلایی (Golden Hour)، نور گرم و کشیده خورشید در افق.",
+                gradient: "linear-gradient(135deg, #f59e0b 0%, #d97706 50%, #b45309 100%)"
+            },
+            {
+                id: 2,
+                title: "Blue Hour",
+                faTitle: "ساعت آبی (Blue Hour)",
+                icon: "fa-moon",
+                keywords: "Blue hour, Twilight, Cold atmosphere",
+                text: "نور سرد و ملایم در زمان گرگ‌ومیش، پیش از طلوع یا پس از غروب.",
+                psych: "حس سرما، تنهایی، آرامش و رازآلودگی.",
+                prompt: "نمای شهری از آسمان‌خراش‌ها، ساعت آبی (Blue Hour)، چراغ‌های نئونی روشن شده و آسمان سرمه‌ای.",
+                gradient: "linear-gradient(135deg, #1e3a8a 0%, #1e40af 50%, #60a5fa 100%)"
+            },
+            {
+                id: 3,
+                title: "Volumetric Lighting",
+                faTitle: "نور حجمی (God Rays)",
+                icon: "fa-cloud-sun",
+                keywords: "Volumetric lighting, God rays, Light shafts",
+                text: "دیدن ستون‌های نور در هوا به دلیل وجود ذراتی مانند مه، دود یا گرد و غبار.",
+                psych: "حس حماسی، روحانی، مرموز و امیدبخش.",
+                prompt: "جنگل مه آلود با درختان کاج بلند، نور حجمی (God Rays) که از لابلای شاخه‌ها به زمین می‌تابد.",
+                gradient: "linear-gradient(135deg, #fbbf24 0%, #fffbeb 50%, #f59e0b 100%)"
+            },
+            {
+                id: 4,
+                title: "Teal & Orange",
+                faTitle: "سبز و نارنجی (Teal & Orange)",
+                icon: "fa-palette",
+                keywords: "Teal and Orange, Cinematic color grading",
+                text: "محبوب‌ترین پالت رنگی هالیوود. جدا کردن رنگ پوست (نارنجی) از پس‌زمینه (سبز/آبی).",
+                psych: "حس اکشن، انرژی، مدرن و سینمایی.",
+                prompt: "کلوزآپ بازیگر اکشن، درجه‌بندی رنگی Teal & Orange، پوست گرم در تضاد با پس‌زمینه سایبری سرد.",
+                gradient: "linear-gradient(135deg, #0d9488 0%, #f97316 100%)"
+            },
+            {
+                id: 5,
+                title: "Bioluminescence",
+                faTitle: "بیولومینسانس (نور زیستی)",
+                icon: "fa-leaf",
+                keywords: "Bioluminescent plants, Glowing mushrooms",
+                text: "نور طبیعی ساطع شده از موجودات زنده (قارچ‌ها، ماهی‌ها) در تاریکی.",
+                psych: "حس فانتزی، جادویی، بیگانه و وهم‌آور. (آواتار).",
+                prompt: "جنگل بیگانه در شب، گیاهان بیولومینسنت (Bioluminescence) درخشان به رنگ آبی و بنفش.",
+                gradient: "linear-gradient(135deg, #4c1d95 0%, #22d3ee 100%)"
+            },
+            {
+                id: 6,
+                title: "Octane Render",
+                faTitle: "رندر اُکتان (Octane Render)",
+                icon: "fa-cube",
+                keywords: "Octane Render, 3D Art, Hyper-realistic",
+                text: "موتور رندر قدرتمند که برای خلق متریال‌های شفاف، شیشه‌ای و نورپردازی‌های پیچیده معروف است.",
+                psych: "نهایت کیفیت دیجیتال، براق بودن، حس تکنولوژی و سه بعدی.",
+                prompt: "اشکال انتزاعی شیشه‌ای و فلزی، رندر اکتان (Octane Render)، بازتاب‌های پیچیده و نورپردازی استودیویی.",
+                gradient: "linear-gradient(135deg, #374151 0%, #111827 100%)"
+            },
+            {
+                id: 7,
+                title: "Impasto",
+                faTitle: "ایمپاستو (Impasto)",
+                icon: "fa-paint-brush",
+                keywords: "Impasto, Thick paint texture, Palette knife",
+                text: "تکنیک نقاشی با لایه‌های ضخیم رنگ که رد قلم‌مو و کاردک روی بوم برجسته است.",
+                psych: "حس هنری، کلاسیک، بافت‌دار و زنده (مثل آثار ون‌گوگ).",
+                prompt: "منظره مزرعه آفتابگردان، استایل نقاشی ایمپاستو (Impasto)، رد قلم‌موی ضخیم و بافت رنگ برجسته.",
+                gradient: "linear-gradient(135deg, #facc15 0%, #a16207 100%)"
+            },
+            {
+                id: 8,
+                title: "Low Poly",
+                faTitle: "لو-پلی (Low Poly)",
+                icon: "fa-shapes",
+                keywords: "Low Poly, Geometric, Minimalist 3D",
+                text: "سبک سه بعدی که از تعداد کمی چندضلعی ساخته شده. شبیه بازی‌های قدیمی یا اوریگامی.",
+                psych: "حس مینیمالیست، مدرن، انتزاعی و تمیز.",
+                prompt: "منظره کوهستان و جنگل، استایل Low Poly، سطوح هندسی تخت و رنگ‌های زنده.",
+                gradient: "linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%)"
+            },
+            {
+                id: 9,
+                title: "Cel Shaded",
+                faTitle: "سایه‌زنی سل (Cel Shaded)",
+                icon: "fa-pen-nib",
+                keywords: "Cel Shaded, Toon shading, Anime style",
+                text: "تکنیک رندر که مدل‌های سه بعدی را تخت و شبیه نقاشی‌های دو بعدی (کارتونی) نشان می‌دهد.",
+                psych: "تداعی کننده انیمه، مانگا و بازی‌های ویدیویی مثل Zelda.",
+                prompt: "کاراکتر قهرمان انیمه‌ای، رندر Cel Shaded، خطوط دور سیاه و سایه‌های تخت.",
+                gradient: "linear-gradient(135deg, #ec4899 0%, #be185d 100%)"
+            },
+            {
+                id: 10,
+                title: "Vector Art",
+                faTitle: "هنر برداری (Vector Art)",
+                icon: "fa-bezier-curve",
+                keywords: "Vector Art, Flat design, Adobe Illustrator",
+                text: "تصاویر گرافیکی ساخته شده از فرمول‌های ریاضی. خطوط تمیز، رنگ‌های تخت و بدون پیکسل.",
+                psych: "حس مدرن، گرافیکی، تمیز و مناسب برای آیکون و وب.",
+                prompt: "تصویرسازی شهری شلوغ، سبک وکتور آرت (Vector Art)، رنگ‌های تخت و بدون گرادینت.",
+                gradient: "linear-gradient(135deg, #10b981 0%, #047857 100%)"
+            },
+            {
+                id: 11,
+                title: "Translucent",
+                faTitle: "نیمه‌شفاف (Translucent)",
+                icon: "fa-ghost",
+                keywords: "Translucent, Subsurface scattering, Wax, Jade",
+                text: "متریالی که نور از آن عبور می‌کند اما پشتش واضح نیست (مثل شمع، ژله، یا سنگ یشم).",
+                psych: "حس نرمی، ارگانیک بودن، مرموز بودن و لطافت.",
+                prompt: "مجسمه ساخته شده از سنگ یشم سبز، نیمه‌شفاف (Translucent)، نور از درون سنگ عبور کرده و می‌درخشد.",
+                gradient: "linear-gradient(135deg, #a7f3d0 0%, #059669 100%)"
+            },
+            {
+                id: 12,
+                title: "Iridescent",
+                faTitle: "هفت‌رنگ (Iridescent)",
+                icon: "fa-rainbow",
+                keywords: "Iridescent, Holographic, Rainbow colors",
+                text: "سطحی که با تغییر زاویه دید، رنگش تغییر می‌کند (مثل حباب صابون یا پشت CD).",
+                psych: "حس جادویی، علمی-تخیلی، آینده‌نگرانه و فانتزی.",
+                prompt: "حباب صابون بزرگ، متریال Iridescent، بازتاب رنگ‌های رنگین‌کمانی و هولوگرافیک.",
+                gradient: "linear-gradient(135deg, #ec4899 0%, #8b5cf6 50%, #3b82f6 100%)"
+            },
+            {
+                id: 13,
+                title: "Quality Keywords",
+                faTitle: "کلمات کلیدی کیفیت",
+                icon: "fa-star",
+                keywords: "8k Resolution, Sharp Focus, Highly Detailed, HDR",
+                text: "دستوراتی که به هوش مصنوعی می‌گویند تصویر را تار نکند و جزئیات را بالا ببرد.",
+                psych: "تضمین خروجی حرفه‌ای، شفاف و بدون نویز.",
+                prompt: "استفاده از 8k, Sharp Focus, Highly Detailed در انتهای هر پرامت برای افزایش کیفیت.",
+                gradient: "linear-gradient(135deg, #f59e0b 0%, #b45309 100%)"
+            },
+            {
+                id: 14,
+                title: "Unreal Engine 5",
+                faTitle: "آنریل انجین (Unreal Engine)",
+                icon: "fa-gamepad",
+                keywords: "Unreal Engine 5, Real-time rendering, 3D Environment",
+                text: "موتور ساخت بازی که برای خلق محیط‌های سه بعدی بسیار واقعی و با جزئیات معماری بالا استفاده می‌شود.",
+                psych: "فضاسازی حماسی، معماری دقیق، نورپردازی محیطی و گیمینگ.",
+                prompt: "معبد باستانی در جنگل، رندر شده با Unreal Engine 5، جزئیات دیوانه‌وار محیطی و نورپردازی واقع‌گرایانه.",
+                gradient: "linear-gradient(135deg, #000000 0%, #374151 100%)"
+            },
+            {
+                id: 15,
+                title: "Pop Art",
+                faTitle: "پاپ آرت (Pop Art)",
+                icon: "fa-bolt",
+                keywords: "Pop Art, Comic style, Halftone dots, Vibrant",
+                text: "سبک هنری دهه ۶۰، استفاده از رنگ‌های جیغ، خطوط ضخیم و نقاط کمیک بوکی (Halftone).",
+                psych: "پرانرژی، جوان‌پسند، جسورانه و نوستالژیک.",
+                prompt: "پرتره مردی با عینک آفتابی، سبک پاپ آرت (Pop Art)، رنگ‌های نئونی جیغ و نقاط هافتون روی پوست.",
+                gradient: "linear-gradient(135deg, #facc15 0%, #ef4444 100%)"
+            },
+            {
+                id: 16,
+                title: "Trending on ArtStation",
+                faTitle: "محبوب در آرت‌ستیشن",
+                icon: "fa-fire",
+                keywords: "Trending on ArtStation, Polished, Digital Art",
+                text: "یک دستور جادویی! به هوش مصنوعی می‌گوید: «مثل حرفه‌ای‌ترین هنرمندان دیجیتال نقاشی کن».",
+                psych: "تصویر نهایی پولیش خورده، تمیز و با ترکیب‌بندی هنری خواهد بود.",
+                prompt: "افزودن Trending on ArtStation به انتهای پرامت برای دستیابی به استایل حرفه‌ای.",
+                gradient: "linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%)"
+            }
+        ];
+
+        const allQuizQuestions = [
+            { question: "اگر بخواهید فضایی «غمگین، واقعی و فرسوده» بسازید، از کدام تکنیک رنگی استفاده می‌کنید؟", correct: 2, options: ["Vibrant Colors", "Teal & Orange", "Desaturated (رنگ‌زدایی)", "Sepia"] },
+            { question: "کدام موتور رندر برای خلق متریال‌های «شفاف، شیشه‌ای و مایع» با کیفیت خیره‌کننده معروف است؟", correct: 1, options: ["Unreal Engine 5", "Octane Render", "Vector Art", "Low Poly"] },
+            { question: "تفاوت اصلی متریال «Translucent» و «Transparent» در چیست؟", correct: 3, options: ["تفاوتی ندارند", "Translucent مثل شیشه شفاف است، Transparent مثل دیوار است", "Translucent نور را بازتاب می‌دهد، Transparent نور را جذب می‌کند", "Translucent نور را عبور می‌دهد اما مات است (مثل شمع/ژله)، اما Transparent کاملاً شفاف است"] },
+            { question: "برای خلق یک فضای «اکشن و سینمایی مدرن» (مثل فیلم‌های ترانسفورمرز)، کدام پالت رنگی استاندارد است؟", correct: 0, options: ["Teal & Orange (سبز و نارنجی)", "Sepia (قهوه‌ای)", "Black & White", "Pastel Colors"] },
+            { question: "سبک «Cel Shaded» چه کاری با یک تصویر سه بعدی می‌کند؟", correct: 1, options: ["آن را واقع‌گرایانه (Photorealistic) می‌کند", "آن را تخت و شبیه انیمه/کارتون (2D) نشان می‌دهد", "آن را شطرنجی می‌کند", "آن را سیاه و سفید می‌کند"] },
+            { question: "کدام کلمه کلیدی برای نمایش «جزئیات در تاریک‌ترین سایه‌ها و روشن‌ترین نقاط» تصویر استفاده می‌شود؟", correct: 2, options: ["Sharp Focus", "8k Resolution", "HDR (High Dynamic Range)", "Bokeh"] },
+            { question: "اگر بخواهید تصویر شما شبیه «نقاشی‌های رنگ روغن با بافت غلیظ و برجسته» باشد، چه کلمه‌ای می‌نویسید؟", correct: 0, options: ["Impasto", "Watercolor", "Pencil Sketch", "Vector Art"] },
+            { question: "ساعت آبی (Blue Hour) چه حس روان‌شناختی به تصویر می‌دهد؟", correct: 3, options: ["گرما و امید", "انرژی و اکشن", "ترس و وحشت", "سرما، تنهایی و رازآلودگی"] },
+            { question: "کدام سبک هنری با «خطوط ضخیم مشکی، رنگ‌های جیغ و نقاط هافتون» شناخته می‌شود؟", correct: 2, options: ["Doodle Art", "Manga", "Pop Art", "Flat Design"] },
+            { question: "تکنیک «Volumetric Lighting» (نور حجمی) برای چه منظوری استفاده می‌شود؟", correct: 1, options: ["برای روشن کردن چهره", "برای دیدن ستون‌های نور در هوا (اتمسفر حماسی/روحانی)", "برای حذف سایه‌ها", "برای رنگی کردن نور"] },
+            { question: "متریال «Iridescent» یا «Holographic» چه ویژگی خاصی دارد؟", correct: 0, options: ["با تغییر زاویه دید، رنگ‌های رنگین‌کمانی نشان می‌دهد", "کاملاً شفاف و بی‌رنگ است", "بافتی زبر و خشن دارد", "نور را جذب می‌کند"] },
+            { question: "سبک «Low Poly» یادآور چه فضایی است؟", correct: 3, options: ["نقاشی کلاسیک", "فیلم‌های ترسناک", "عکاسی مستند", "بازی‌های ویدیویی قدیمی، اوریگامی و اشکال هندسی ساده"] },
+            { question: "تفاوت «Vector Art» با نقاشی‌های دیگر چیست؟", correct: 1, options: ["بسیار پرجزییات و شلوغ است", "از خطوط ریاضی، رنگ‌های تخت و بدون گرادینت/پیکسل ساخته شده", "سایه‌های بسیار نرم و رئال دارد", "همیشه سیاه و سفید است"] },
+            { question: "عبارت «Trending on ArtStation» در پرامت چه تاثیری دارد؟", correct: 2, options: ["تصویر را کارتونی می‌کند", "تصویر را قدیمی می‌کند", "به تصویر ظاهری حرفه‌ای، پولیش‌خورده و هنری می‌دهد", "تاثیری ندارد"] },
+            { question: "برای خلق موجودات فانتزی در جنگل شبانه که از خودشان نور می‌دهند، از چه کلمه‌ای استفاده می‌کنیم؟", correct: 0, options: ["Bioluminescence", "Volumetric Lighting", "Rim Light", "Golden Hour"] },
+            { question: "کدام بافت (Texture) برای نشان دادن «قدمت و فرسودگی» روی فلزات استفاده می‌شود؟", correct: 2, options: ["Glossy (براق)", "Matte (مات)", "Rusty/Weathered (زنگ‌زده/فرسوده)", "Translucent (نیمه‌شفاف)"] },
+            { question: "تفاوت «Soft Light» (فصل قبل) با «Blue Hour» (این فصل) در چیست؟", correct: 1, options: ["هیچ تفاوتی ندارند", "Soft Light به کیفیت سایه‌ها (نرم) اشاره دارد، Blue Hour به زمان و دمای رنگ (سرد/آبی)", "Soft Light فقط برای فضای داخلی است", "Blue Hour سایه ندارد"] },
+            { question: "کدام سبک برای طراحی آیکون‌ها و گرافیک‌های وب مدرن و تمیز مناسب‌تر است؟", correct: 3, options: ["Impasto", "Hyper-realistic", "Doodle Art", "Flat Design / Vector Art"] },
+            { question: "اگر بخواهیم حس «نوستالژی و خاطره قدیمی» را القا کنیم، کدام فیلتر رنگی مناسب است؟", correct: 0, options: ["Sepia / Vintage", "Teal & Orange", "Vibrant Colors", "Black & White"] },
+            { question: "موتور «Unreal Engine 5» معمولاً برای چه نوع تصاویری در پرامت استفاده می‌شود؟", correct: 2, options: ["پرتره آتلیه‌ای", "نقاشی آبرنگ", "محیط‌های سه بعدی بزرگ، حماسی و با جزئیات معماری دقیق", "طراحی لوگو"] }
+        ];
+
+        let quizQuestions = [];
+        let currentQuestion = 0;
+        let score = 0;
+        let answered = false;
+
+        function getRandomQuestions() {
+            const shuffled = [...allQuizQuestions].sort(() => Math.random() - 0.5);
+            return shuffled.slice(0, 20);
+        }
+
+        function renderFlashcards() {
+            const container = document.getElementById('flashcard-container');
+            
+            container.innerHTML = flashcardsData.map((card, index) => `
+                <div class="flip-card h-96" data-index="${index}">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front" style="background: ${card.gradient};">
+                            <i class="fas ${card.icon} text-8xl mb-6"></i>
+                            <h3 class="text-2xl font-bold mb-3 text-center">${card.faTitle}</h3>
+                            <div class="mt-auto text-center">
+                                <p class="text-sm opacity-75">kazheeart</p>
+                            </div>
+                        </div>
+                        <div class="flip-card-back">
+                            <h3 class="text-xl font-bold mb-3 text-purple-700">${card.faTitle}</h3>
+                            <div class="bg-gray-200 p-2 rounded-lg mb-3">
+                                <p class="text-xs text-gray-600"><strong>Keywords:</strong> ${card.keywords}</p>
+                            </div>
+                            <p class="text-gray-700 mb-3 leading-relaxed"><strong>تعریف:</strong> ${card.text}</p>
+                            <p class="text-gray-700 mb-3 leading-relaxed"><strong>روان‌شناسی:</strong> ${card.psych}</p>
+                            <div class="try-box">
+                                <p class="text-sm font-semibold text-purple-700 mb-2">🎬 پرامپت پیشنهادی:</p>
+                                <p class="text-sm text-gray-700 leading-relaxed">${card.prompt}</p>
+                            </div>
+                            <div class="mt-4 text-center">
+                                <p class="text-sm text-gray-500">kazheeart</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+
+            document.querySelectorAll('.flip-card').forEach(card => {
+                card.addEventListener('click', () => {
+                    card.classList.toggle('flipped');
+                });
+            });
+        }
+
+        function renderQuestion() {
+            const question = quizQuestions[currentQuestion];
+            document.getElementById('quiz-question').textContent = question.question;
+            document.getElementById('quiz-progress').textContent = `سوال ${currentQuestion + 1} از 20`;
+            document.getElementById('quiz-score').textContent = `امتیاز: ${score}`;
+            
+            const optionsContainer = document.getElementById('quiz-options');
+            optionsContainer.innerHTML = question.options.map((option, index) => `
+                <div class="quiz-option glassmorphism p-4 rounded-xl cursor-pointer border-2 border-transparent" data-index="${index}">
+                    <span class="font-semibold">${option}</span>
+                </div>
+            `).join('');
+
+            document.querySelectorAll('.quiz-option').forEach(option => {
+                option.addEventListener('click', () => {
+                    if (answered) return;
+                    
+                    answered = true;
+                    const selectedIndex = parseInt(option.dataset.index);
+                    
+                    if (selectedIndex === question.correct) {
+                        option.classList.add('correct');
+                        score++;
+                        document.getElementById('quiz-score').textContent = `امتیاز: ${score}`;
+                    } else {
+                        option.classList.add('incorrect');
+                        document.querySelector(`.quiz-option[data-index="${question.correct}"]`).classList.add('correct');
+                    }
+                    
+                    document.getElementById('next-question').classList.remove('hidden');
+                });
+            });
+        }
+
+        function nextQuestion() {
+            currentQuestion++;
+            answered = false;
+            document.getElementById('next-question').classList.add('hidden');
+            
+            if (currentQuestion < quizQuestions.length) {
+                renderQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        function showResults() {
+            document.getElementById('quiz-container').classList.add('hidden');
+            document.getElementById('quiz-result').classList.remove('hidden');
+            document.getElementById('final-score').textContent = `${score} امتیاز`;
+        }
+
+        function restartQuiz() {
+            currentQuestion = 0;
+            score = 0;
+            answered = false;
+            quizQuestions = getRandomQuestions();
+            document.getElementById('quiz-container').classList.remove('hidden');
+            document.getElementById('quiz-result').classList.add('hidden');
+            renderQuestion();
+        }
+
+        async function onConfigChange(config) {
+            const mainTitle = config.main_title || defaultConfig.main_title;
+            const subtitle = config.subtitle || defaultConfig.subtitle;
+            const flashcardButton = config.flashcard_button || defaultConfig.flashcard_button;
+            const quizButton = config.quiz_button || defaultConfig.quiz_button;
+            const primaryColor = config.primary_color || defaultConfig.primary_color;
+            const secondaryColor = config.secondary_color || defaultConfig.secondary_color;
+            const backgroundColor = config.background_color || defaultConfig.background_color;
+            const textColor = config.text_color || defaultConfig.text_color;
+
+            document.getElementById('main-title').textContent = mainTitle;
+            document.getElementById('main-title').style.color = secondaryColor;
+            document.getElementById('subtitle').textContent = subtitle;
+            document.getElementById('flashcard-button-text').textContent = flashcardButton;
+            document.getElementById('quiz-button-text').textContent = quizButton;
+            
+            document.body.style.backgroundColor = backgroundColor;
+            document.body.style.color = textColor;
+
+            const gradientElements = document.querySelectorAll('.gradient-bg');
+            gradientElements.forEach(el => {
+                el.style.background = `linear-gradient(135deg, ${primaryColor} 0%, ${secondaryColor} 100%)`;
+            });
+
+            renderFlashcards();
+        }
+
+        document.getElementById('flashcard-btn').addEventListener('click', () => {
+            document.getElementById('landing-page').classList.add('hidden');
+            document.getElementById('flashcards-page').classList.remove('hidden');
+        });
+
+        document.getElementById('quiz-btn').addEventListener('click', () => {
+            document.getElementById('landing-page').classList.add('hidden');
+            document.getElementById('quiz-page').classList.remove('hidden');
+            quizQuestions = getRandomQuestions();
+            renderQuestion();
+        });
+
+        document.getElementById('back-from-flashcards').addEventListener('click', () => {
+            document.getElementById('flashcards-page').classList.add('hidden');
+            document.getElementById('landing-page').classList.remove('hidden');
+        });
+
+        document.getElementById('back-from-quiz').addEventListener('click', () => {
+            document.getElementById('quiz-page').classList.add('hidden');
+            document.getElementById('landing-page').classList.remove('hidden');
+            currentQuestion = 0;
+            score = 0;
+            answered = false;
+            document.getElementById('quiz-container').classList.remove('hidden');
+            document.getElementById('quiz-result').classList.add('hidden');
+        });
+
+        document.getElementById('next-question').addEventListener('click', nextQuestion);
+        document.getElementById('restart-quiz').addEventListener('click', restartQuiz);
+
+        if (window.elementSdk) {
+            window.elementSdk.init({
+                defaultConfig,
+                onConfigChange,
+                mapToCapabilities: (config) => ({
+                    recolorables: [
+                        {
+                            get: () => config.background_color || defaultConfig.background_color,
+                            set: (value) => {
+                                config.background_color = value;
+                                window.elementSdk.setConfig({ background_color: value });
+                            }
+                        },
+                        {
+                            get: () => config.surface_color || defaultConfig.surface_color,
+                            set: (value) => {
+                                config.surface_color = value;
+                                window.elementSdk.setConfig({ surface_color: value });
+                            }
+                        },
+                        {
+                            get: () => config.text_color || defaultConfig.text_color,
+                            set: (value) => {
+                                config.text_color = value;
+                                window.elementSdk.setConfig({ text_color: value });
+                            }
+                        },
+                        {
+                            get: () => config.primary_color || defaultConfig.primary_color,
+                            set: (value) => {
+                                config.primary_color = value;
+                                window.elementSdk.setConfig({ primary_color: value });
+                            }
+                        },
+                        {
+                            get: () => config.secondary_color || defaultConfig.secondary_color,
+                            set: (value) => {
+                                config.secondary_color = value;
+                                window.elementSdk.setConfig({ secondary_color: value });
+                            }
+                        }
+                    ],
+                    borderables: [],
+                    fontEditable: undefined,
+                    fontSizeable: undefined
+                }),
+                mapToEditPanelValues: (config) => new Map([
+                    ["main_title", config.main_title || defaultConfig.main_title],
+                    ["subtitle", config.subtitle || defaultConfig.subtitle],
+                    ["flashcard_button", config.flashcard_button || defaultConfig.flashcard_button],
+                    ["quiz_button", config.quiz_button || defaultConfig.quiz_button]
+                ])
+            });
+        }
+
+        renderFlashcards();
+    </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9b40c55d64251e33',t:'MTc2Njc1NDEyOS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
