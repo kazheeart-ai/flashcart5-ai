@@ -109,7 +109,7 @@
      <div class="gradient-bg rounded-full w-24 h-24 mx-auto mb-6 flex items-center justify-center"><i class="fas fa-magic text-white text-4xl"></i>
      </div>
      <h1 id="main-title" class="text-4xl font-bold mb-3" style="color: #5e22b3;">چشم کارگردان</h1>
-     <p id="subtitle" class="text-lg mb-6 text-gray-700">جلسه پنجم: جادوی فضا، زمان و استایل</p><button id="flashcard-btn" class="w-full gradient-bg text-white py-4 px-6 rounded-2xl font-semibold mb-4 shadow-lg hover:shadow-xl transition-all transform hover:scale-105"> <i class="fas fa-layer-group ml-2"></i> <span id="flashcard-button-text">فلش‌کارت‌ها</span> </button> <button id="quiz-btn" class="w-full bg-white text-purple-700 py-4 px-6 rounded-2xl font-semibold shadow-lg hover:shadow-xl transition-all transform hover:scale-105 border-2 border-purple-300"> <i class="fas fa-brain ml-2"></i> <span id="quiz-button-text">آزمون سخت</span> </button>
+     <p id="subtitle" class="text-lg mb-6 text-gray-700">جلسه پنجم: جادوی فضا، زمان و استایل</p><button id="flashcard-btn" class="w-full gradient-bg text-white py-4 px-6 rounded-2xl font-semibold mb-4 shadow-lg hover:shadow-xl transition-all transform hover:scale-105"> <i class="fas fa-layer-group ml-2"></i> <span id="flashcard-button-text">فلش‌کارت‌ها (43 عدد)</span> </button> <button id="quiz-btn" class="w-full bg-white text-purple-700 py-4 px-6 rounded-2xl font-semibold shadow-lg hover:shadow-xl transition-all transform hover:scale-105 border-2 border-purple-300"> <i class="fas fa-brain ml-2"></i> <span id="quiz-button-text">آزمون سخت</span> </button>
      <div class="mt-8 pt-6 border-t border-gray-300">
       <div class="flex justify-center items-center gap-6"><a href="https://www.instagram.com/kazheeart/" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 text-gray-700 hover:text-purple-600 transition-colors"> <i class="fab fa-instagram text-2xl"></i> <span class="text-sm font-medium">@kazheeart</span> </a> <a href="https://t.me/kazheeart" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 text-gray-700 hover:text-purple-600 transition-colors"> <i class="fab fa-telegram text-2xl"></i> <span class="text-sm font-medium">@kazheeart</span> </a>
       </div>
@@ -119,7 +119,7 @@
    <div id="flashcards-page" class="w-full min-h-full p-6 hidden">
     <div class="max-w-4xl mx-auto">
      <div class="flex justify-between items-center mb-6"><button id="back-from-flashcards" class="glassmorphism px-4 py-2 rounded-xl text-purple-700 font-semibold"> <i class="fas fa-arrow-right ml-2"></i> بازگشت </button>
-      <h2 class="text-2xl font-bold text-purple-700">فلش‌کارت‌ها</h2>
+      <h2 class="text-2xl font-bold text-purple-700">دایره‌المعارف استایل‌ها</h2>
      </div>
      <div id="flashcard-container" class="grid grid-cols-1 md:grid-cols-2 gap-6"><!-- Flashcards will be generated here -->
      </div>
@@ -170,7 +170,9 @@
             surface_color: "#ffffff"
         };
 
+        // Complete List of 43 Flashcards based on the PDF content
         const flashcardsData = [
+            // --- TIME OF DAY ---
             {
                 id: 1,
                 title: "Golden Hour",
@@ -178,9 +180,9 @@
                 icon: "fa-sun",
                 keywords: "Golden hour, Sunset lighting, Warm sun rays",
                 text: "نور گرم و نارنجی خورشید در لحظات کوتاه طلوع یا غروب.",
-                psych: "حس گرما، امید، زیبایی و نوستالژی. محبوب‌ترین نور برای عکاسی.",
-                prompt: "نمای حماسی از یک درخت در دشت آفریقا، ساعت طلایی (Golden Hour)، نور گرم و کشیده خورشید در افق.",
-                gradient: "linear-gradient(135deg, #f59e0b 0%, #d97706 50%, #b45309 100%)"
+                psych: "حس گرما، امید، زیبایی و نوستالژی.",
+                prompt: "نمای حماسی از دشت، ساعت طلایی (Golden Hour)، نور گرم و کشیده خورشید.",
+                gradient: "linear-gradient(135deg, #f59e0b 0%, #d97706 100%)"
             },
             {
                 id: 2,
@@ -190,186 +192,506 @@
                 keywords: "Blue hour, Twilight, Cold atmosphere",
                 text: "نور سرد و ملایم در زمان گرگ‌ومیش، پیش از طلوع یا پس از غروب.",
                 psych: "حس سرما، تنهایی، آرامش و رازآلودگی.",
-                prompt: "نمای شهری از آسمان‌خراش‌ها، ساعت آبی (Blue Hour)، چراغ‌های نئونی روشن شده و آسمان سرمه‌ای.",
-                gradient: "linear-gradient(135deg, #1e3a8a 0%, #1e40af 50%, #60a5fa 100%)"
+                prompt: "نمای شهری، ساعت آبی (Blue Hour)، چراغ‌های نئونی روشن شده و آسمان سرمه‌ای.",
+                gradient: "linear-gradient(135deg, #1e3a8a 0%, #60a5fa 100%)"
             },
             {
                 id: 3,
+                title: "Moonlight",
+                faTitle: "شب و مهتاب (Moonlight)",
+                icon: "fa-star",
+                keywords: "Moonlight, Starry night, Nocturnal atmosphere",
+                text: "نور سرد و کم‌جان ماه که در تاریکی شب، اشکال را نمایان می‌کند.",
+                psych: "رازآلودگی، سکوت، خطر، زیبایی شبانه.",
+                prompt: "جنگل تاریک، نور مهتاب (Moonlight)، سایه‌های عمیق و آسمان پرستاره.",
+                gradient: "linear-gradient(135deg, #0f172a 0%, #312e81 100%)"
+            },
+            {
+                id: 4,
+                title: "Noon / Midday",
+                faTitle: "ظهر (Noon)",
+                icon: "fa-regular fa-sun",
+                keywords: "Midday sun, High noon, Harsh sunlight",
+                text: "نور عمودی و شدید خورشید که سایه‌ها را به حداقل می‌رساند.",
+                psych: "واقعیت خشن، گرما، خشکی و وضوح بالا.",
+                prompt: "بیابان بی‌آب و علف، نور شدید ظهر (High noon)، کنتراست بالا و گرمای سوزان.",
+                gradient: "linear-gradient(135deg, #fde047 0%, #eab308 100%)"
+            },
+            // --- WEATHER & ATMOSPHERE ---
+            {
+                id: 5,
+                title: "Stormy & Lightning",
+                faTitle: "طوفانی و صاعقه",
+                icon: "fa-bolt",
+                keywords: "Stormy weather, Lightning strike, Dark clouds",
+                text: "آسمان تیره و ابرهای متراکم، عنصری قدرتمند برای خلق تنش.",
+                psych: "خطر، تنش، قدرت طبیعت، درام.",
+                prompt: "دریای طوفانی، برخورد صاعقه (Lightning strike)، ابرهای سیاه و موج‌های خروشان.",
+                gradient: "linear-gradient(135deg, #374151 0%, #1f2937 100%)"
+            },
+            {
+                id: 6,
                 title: "Volumetric Lighting",
                 faTitle: "نور حجمی (God Rays)",
                 icon: "fa-cloud-sun",
                 keywords: "Volumetric lighting, God rays, Light shafts",
-                text: "دیدن ستون‌های نور در هوا به دلیل وجود ذراتی مانند مه، دود یا گرد و غبار.",
-                psych: "حس حماسی، روحانی، مرموز و امیدبخش.",
-                prompt: "جنگل مه آلود با درختان کاج بلند، نور حجمی (God Rays) که از لابلای شاخه‌ها به زمین می‌تابد.",
-                gradient: "linear-gradient(135deg, #fbbf24 0%, #fffbeb 50%, #f59e0b 100%)"
+                text: "دیدن ستون‌های نور در هوا به دلیل وجود ذراتی مانند مه یا دود.",
+                psych: "حماسی، روحانی، مرموز و امیدبخش.",
+                prompt: "جنگل مه آلود، نور حجمی (God Rays) که از لابلای شاخه‌ها به زمین می‌تابد.",
+                gradient: "linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%)"
             },
             {
-                id: 4,
+                id: 7,
+                title: "Rain & Snow",
+                faTitle: "باران و برف",
+                icon: "fa-umbrella",
+                keywords: "Heavy rain, Wet streets, Snowstorm",
+                text: "بارش برای خلق حس و بازتاب نور عالیه (خیابان خیس).",
+                psych: "غم، پاکیزگی، دنجی یا انزوا.",
+                prompt: "خیابان‌های شهر در شب، باران شدید (Heavy rain)، بازتاب چراغ‌ها روی آسفالت خیس.",
+                gradient: "linear-gradient(135deg, #60a5fa 0%, #2563eb 100%)"
+            },
+            {
+                id: 8,
+                title: "Fog & Mist",
+                faTitle: "مه و غبار",
+                icon: "fa-smog",
+                keywords: "Foggy, Misty, Haze",
+                text: "کاهش دید برای پنهان کردن و آشکار ساختن تدریجی عناصر صحنه.",
+                psych: "رازآلودگی، عدم قطعیت، ترس، رویا.",
+                prompt: "پل چوبی روی دریاچه، هوای مه‌آلود (Foggy)، انتهای پل در غبار ناپدید شده.",
+                gradient: "linear-gradient(135deg, #9ca3af 0%, #6b7280 100%)"
+            },
+            // --- SPECIAL PHENOMENA ---
+            {
+                id: 9,
+                title: "Aurora Borealis",
+                faTitle: "شفق قطبی",
+                icon: "fa-magic",
+                keywords: "Aurora borealis, Northern lights",
+                text: "رقص نورهای رنگی در آسمان شب مناطق قطبی.",
+                psych: "جادویی، ماورایی، سرد، شگفت‌انگیز.",
+                prompt: "کلبه برفی در شب، شفق قطبی (Aurora) سبز و بنفش در آسمان پرستاره.",
+                gradient: "linear-gradient(135deg, #10b981 0%, #8b5cf6 100%)"
+            },
+            {
+                id: 10,
+                title: "Bioluminescence",
+                faTitle: "بیولومینسانس",
+                icon: "fa-leaf",
+                keywords: "Bioluminescent plants, Glowing mushrooms",
+                text: "نور طبیعی ساطع شده از موجودات زنده برای خلق دنیاهای فانتزی.",
+                psych: "فانتزی، جادویی، بیگانه، وهم‌آور.",
+                prompt: "جنگل آواتار، گیاهان درخشان (Bioluminescent) در شب تاریک.",
+                gradient: "linear-gradient(135deg, #4c1d95 0%, #22d3ee 100%)"
+            },
+            // --- COLOR GRADING ---
+            {
+                id: 11,
+                title: "Desaturated",
+                faTitle: "رنگ‌زدایی (Desaturated)",
+                icon: "fa-tint-slash",
+                keywords: "Desaturated colors, Muted tones, Bleak atmosphere",
+                text: "کاهش غلظت رنگ‌ها برای القای حس سنگینی و تاریخ.",
+                psych: "غم، واقع‌گرایی تلخ، فرسودگی.",
+                prompt: "صحنه جنگ جهانی، رنگ‌های مرده (Desaturated)، اتمسفر غمگین و خاکستری.",
+                gradient: "linear-gradient(135deg, #57534e 0%, #292524 100%)"
+            },
+            {
+                id: 12,
                 title: "Teal & Orange",
                 faTitle: "سبز و نارنجی (Teal & Orange)",
                 icon: "fa-palette",
                 keywords: "Teal and Orange, Cinematic color grading",
-                text: "محبوب‌ترین پالت رنگی هالیوود. جدا کردن رنگ پوست (نارنجی) از پس‌زمینه (سبز/آبی).",
-                psych: "حس اکشن، انرژی، مدرن و سینمایی.",
-                prompt: "کلوزآپ بازیگر اکشن، درجه‌بندی رنگی Teal & Orange، پوست گرم در تضاد با پس‌زمینه سایبری سرد.",
+                text: "محبوب‌ترین پالت هالیوود. رنگ پوست (نارنجی) را از پس‌زمینه (آبی/سبز) جدا می‌کند.",
+                psych: "اکشن، انرژی، مدرن، سینمایی.",
+                prompt: "تعقیب و گریز ماشین، تم رنگی Teal & Orange، کنتراست بالا.",
                 gradient: "linear-gradient(135deg, #0d9488 0%, #f97316 100%)"
             },
             {
-                id: 5,
-                title: "Bioluminescence",
-                faTitle: "بیولومینسانس (نور زیستی)",
-                icon: "fa-leaf",
-                keywords: "Bioluminescent plants, Glowing mushrooms",
-                text: "نور طبیعی ساطع شده از موجودات زنده (قارچ‌ها، ماهی‌ها) در تاریکی.",
-                psych: "حس فانتزی، جادویی، بیگانه و وهم‌آور. (آواتار).",
-                prompt: "جنگل بیگانه در شب، گیاهان بیولومینسنت (Bioluminescence) درخشان به رنگ آبی و بنفش.",
-                gradient: "linear-gradient(135deg, #4c1d95 0%, #22d3ee 100%)"
+                id: 13,
+                title: "Sepia / Vintage",
+                faTitle: "سپیا و وینتیج",
+                icon: "fa-hourglass-half",
+                keywords: "Sepia tone, Vintage photo, Retro filter",
+                text: "استفاده از تم‌های رنگی قهوه‌ای/زرد برای سفر در زمان.",
+                psych: "نوستالژی، تاریخ، خاطره، گرما.",
+                prompt: "پرتره کابوی، عکس قدیمی (Vintage photo)، تم رنگی سپیا و خط و خش روی عکس.",
+                gradient: "linear-gradient(135deg, #78350f 0%, #d97706 100%)"
             },
             {
-                id: 6,
+                id: 14,
+                title: "Vibrant Colors",
+                faTitle: "رنگ‌های زنده (Vibrant)",
+                icon: "fa-rainbow",
+                keywords: "Vibrant colors, Vivid, Highly saturated",
+                text: "اغراق در غلظت رنگ‌ها برای خلق فضاهای پرانرژی.",
+                psych: "شادی، انرژی، فانتزی، سورئال.",
+                prompt: "سرزمین آبنبات‌ها، رنگ‌های بسیار زنده (Vibrant colors) و اشباع شده.",
+                gradient: "linear-gradient(135deg, #ec4899 0%, #eab308 100%)"
+            },
+            // --- REALISM ---
+            {
+                id: 15,
+                title: "Photorealistic",
+                faTitle: "فوتورئالیستی",
+                icon: "fa-camera",
+                keywords: "Photorealistic, 8k, Photography",
+                text: "شبیه‌سازی دقیق واقعیت به طوری که از عکس واقعی قابل تشخیص نباشد.",
+                psych: "باورپذیری کامل، مستند.",
+                prompt: "پرتره پیرمرد، کاملاً فوتورئالیستی، بافت دقیق پوست و مو.",
+                gradient: "linear-gradient(135deg, #374151 0%, #000000 100%)"
+            },
+            {
+                id: 16,
+                title: "Hyper-realistic",
+                faTitle: "هایپررئالیستی",
+                icon: "fa-microscope",
+                keywords: "Hyper-realistic, Macro details, Sharp",
+                text: "وضوح و جزئیاتی فراتر از چشم انسان (مثل ماکرو حشرات).",
+                psych: "شگفتی، دقت علمی، وضوح بیش از حد.",
+                prompt: "قطره شبنم روی برگ، هایپررئالیستی، تمام انعکاس‌ها واضح.",
+                gradient: "linear-gradient(135deg, #15803d 0%, #166534 100%)"
+            },
+            {
+                id: 17,
+                title: "Raw Photo",
+                faTitle: "عکس خام (Raw Photo)",
+                icon: "fa-file-image",
+                keywords: "Raw photo, Unedited, Candid shot",
+                text: "عکسی که انگار ادیت نشده و مستقیم از دوربین بیرون آمده.",
+                psych: "صداقت، لحظه‌ای بودن، خبری، بدون فیلتر.",
+                prompt: "مردم در مترو، استایل Raw Photo، نور طبیعی و بدون روتوش.",
+                gradient: "linear-gradient(135deg, #525252 0%, #262626 100%)"
+            },
+            {
+                id: 18,
+                title: "Cinematic Still",
+                faTitle: "نمای سینمایی",
+                icon: "fa-film",
+                keywords: "Cinematic still, Movie scene, Aspect ratio 16:9",
+                text: "فریمی که انگار از وسط یک فیلم هالیوودی پاز (Pause) شده است.",
+                psych: "درام، داستان‌گویی، کیفیت بالا.",
+                prompt: "مردی تنها در راهرو، نمای سینمایی (Cinematic still)، نورپردازی دراماتیک.",
+                gradient: "linear-gradient(135deg, #1e1b4b 0%, #312e81 100%)"
+            },
+            // --- DIGITAL ART ---
+            {
+                id: 19,
+                title: "Unreal Engine 5",
+                faTitle: "موتور آنریل ۵",
+                icon: "fa-gamepad",
+                keywords: "Unreal Engine 5, Real-time rendering, 3D environment",
+                text: "موتور ساخت بازی برای خلق محیط‌های سه بعدی حماسی و معماری دقیق.",
+                psych: "حماسی، گیمینگ، نورپردازی محیطی عالی.",
+                prompt: "شهر باستانی، رندر Unreal Engine 5، جزئیات دیوانه‌وار.",
+                gradient: "linear-gradient(135deg, #000000 0%, #334155 100%)"
+            },
+            {
+                id: 20,
                 title: "Octane Render",
-                faTitle: "رندر اُکتان (Octane Render)",
+                faTitle: "رندر اُکتان",
                 icon: "fa-cube",
-                keywords: "Octane Render, 3D Art, Hyper-realistic",
-                text: "موتور رندر قدرتمند که برای خلق متریال‌های شفاف، شیشه‌ای و نورپردازی‌های پیچیده معروف است.",
-                psych: "نهایت کیفیت دیجیتال، براق بودن، حس تکنولوژی و سه بعدی.",
-                prompt: "اشکال انتزاعی شیشه‌ای و فلزی، رندر اکتان (Octane Render)، بازتاب‌های پیچیده و نورپردازی استودیویی.",
-                gradient: "linear-gradient(135deg, #374151 0%, #111827 100%)"
+                keywords: "Octane Render, 3D Art, Ray tracing",
+                text: "موتور رندر معروف برای خلق متریال‌های شفاف، شیشه‌ای و نورهای پیچیده.",
+                psych: "کیفیت لوکس، براق، تکنولوژیک.",
+                prompt: "گوی‌های شیشه‌ای و فلزی، رندر Octane، بازتاب‌های خیره‌کننده.",
+                gradient: "linear-gradient(135deg, #1f2937 0%, #111827 100%)"
             },
             {
-                id: 7,
-                title: "Impasto",
-                faTitle: "ایمپاستو (Impasto)",
-                icon: "fa-paint-brush",
-                keywords: "Impasto, Thick paint texture, Palette knife",
-                text: "تکنیک نقاشی با لایه‌های ضخیم رنگ که رد قلم‌مو و کاردک روی بوم برجسته است.",
-                psych: "حس هنری، کلاسیک، بافت‌دار و زنده (مثل آثار ون‌گوگ).",
-                prompt: "منظره مزرعه آفتابگردان، استایل نقاشی ایمپاستو (Impasto)، رد قلم‌موی ضخیم و بافت رنگ برجسته.",
-                gradient: "linear-gradient(135deg, #facc15 0%, #a16207 100%)"
+                id: 21,
+                title: "Pixar Style",
+                faTitle: "سبک پیکسار",
+                icon: "fa-child",
+                keywords: "Pixar style, Disney style, 3D Animation, Cute",
+                text: "شخصیت‌های بامزه با چشمان بزرگ، نورپردازی نرم و رنگ‌های شاد.",
+                psych: "دوست‌داشتنی، کودکانه، انیمیشن مدرن.",
+                prompt: "کودک خندان با سگش، استایل پیکسار (Pixar style)، نورپردازی گرم و نرم.",
+                gradient: "linear-gradient(135deg, #f472b6 0%, #db2777 100%)"
             },
             {
-                id: 8,
+                id: 22,
                 title: "Low Poly",
                 faTitle: "لو-پلی (Low Poly)",
                 icon: "fa-shapes",
                 keywords: "Low Poly, Geometric, Minimalist 3D",
-                text: "سبک سه بعدی که از تعداد کمی چندضلعی ساخته شده. شبیه بازی‌های قدیمی یا اوریگامی.",
-                psych: "حس مینیمالیست، مدرن، انتزاعی و تمیز.",
-                prompt: "منظره کوهستان و جنگل، استایل Low Poly، سطوح هندسی تخت و رنگ‌های زنده.",
-                gradient: "linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%)"
+                text: "ساخته شده از چندضلعی‌های کم. شبیه بازی‌های قدیمی یا اوریگامی.",
+                psych: "مینیمالیست، انتزاعی، نوستالژی دیجیتال.",
+                prompt: "روباه در جنگل، استایل Low Poly، سطوح هندسی تیز و رنگ‌های تخت.",
+                gradient: "linear-gradient(135deg, #3b82f6 0%, #6366f1 100%)"
+            },
+            // --- TRADITIONAL ART ---
+            {
+                id: 23,
+                title: "Oil Painting",
+                faTitle: "نقاشی رنگ روغن",
+                icon: "fa-paint-brush",
+                keywords: "Oil painting, Canvas texture, Classic art",
+                text: "بافت کلاسیک رنگ روغن روی بوم، ترکیب رنگ‌های نرم.",
+                psych: "هنری، کلاسیک، باوقار.",
+                prompt: "پرتره بانو، نقاشی رنگ روغن (Oil Painting)، نورپردازی کلاسیک.",
+                gradient: "linear-gradient(135deg, #78350f 0%, #b45309 100%)"
             },
             {
-                id: 9,
-                title: "Cel Shaded",
-                faTitle: "سایه‌زنی سل (Cel Shaded)",
-                icon: "fa-pen-nib",
-                keywords: "Cel Shaded, Toon shading, Anime style",
-                text: "تکنیک رندر که مدل‌های سه بعدی را تخت و شبیه نقاشی‌های دو بعدی (کارتونی) نشان می‌دهد.",
-                psych: "تداعی کننده انیمه، مانگا و بازی‌های ویدیویی مثل Zelda.",
-                prompt: "کاراکتر قهرمان انیمه‌ای، رندر Cel Shaded، خطوط دور سیاه و سایه‌های تخت.",
-                gradient: "linear-gradient(135deg, #ec4899 0%, #be185d 100%)"
+                id: 24,
+                title: "Watercolor",
+                faTitle: "آبرنگ",
+                icon: "fa-water",
+                keywords: "Watercolor, Wet on wet, Soft edges, Splatter",
+                text: "رنگ‌های رقیق، لبه‌های محو و لکه‌های رنگی پخش شده.",
+                psych: "لطیف، رویایی، هنری، سیال.",
+                prompt: "منظره بهاری، نقاشی آبرنگ (Watercolor)، رنگ‌های پاستلی و لطیف.",
+                gradient: "linear-gradient(135deg, #fbcfe8 0%, #f472b6 100%)"
             },
             {
-                id: 10,
+                id: 25,
+                title: "Pencil Sketch",
+                faTitle: "طراحی با مداد",
+                icon: "fa-pencil-alt",
+                keywords: "Pencil sketch, Graphite, Hatching, Rough sketch",
+                text: "خطوط سیاه و سفید، سایه‌زنی با هاشور.",
+                psych: "خام، سریع، هنری، طرح اولیه.",
+                prompt: "طراحی چهره، Pencil Sketch، خطوط سریع و سایه‌زنی با مداد.",
+                gradient: "linear-gradient(135deg, #d4d4d4 0%, #737373 100%)"
+            },
+            {
+                id: 26,
+                title: "Impasto",
+                faTitle: "ایمپاستو",
+                icon: "fa-layer-group",
+                keywords: "Impasto, Thick paint, Palette knife",
+                text: "لایه‌های ضخیم و برجسته رنگ (مثل ون‌گوگ).",
+                psych: "بافت‌دار، اکسپرسیو، پرانرژی.",
+                prompt: "گل‌های آفتابگردان، تکنیک ایمپاستو (Impasto)، رد قلم‌موی ضخیم.",
+                gradient: "linear-gradient(135deg, #facc15 0%, #ca8a04 100%)"
+            },
+            // --- ILLUSTRATION ---
+            {
+                id: 27,
+                title: "Flat Design",
+                faTitle: "طراحی تخت",
+                icon: "fa-square",
+                keywords: "Flat design, Minimalist illustration, No gradient",
+                text: "بدون سایه و گرادینت، ساده و گرافیکی.",
+                psych: "مدرن، تمیز، مناسب رابط کاربری.",
+                prompt: "آیکون خانه، طراحی تخت (Flat design)، رنگ‌های ساده.",
+                gradient: "linear-gradient(135deg, #22d3ee 0%, #0891b2 100%)"
+            },
+            {
+                id: 28,
                 title: "Vector Art",
-                faTitle: "هنر برداری (Vector Art)",
+                faTitle: "هنر برداری",
                 icon: "fa-bezier-curve",
-                keywords: "Vector Art, Flat design, Adobe Illustrator",
-                text: "تصاویر گرافیکی ساخته شده از فرمول‌های ریاضی. خطوط تمیز، رنگ‌های تخت و بدون پیکسل.",
-                psych: "حس مدرن، گرافیکی، تمیز و مناسب برای آیکون و وب.",
-                prompt: "تصویرسازی شهری شلوغ، سبک وکتور آرت (Vector Art)، رنگ‌های تخت و بدون گرادینت.",
-                gradient: "linear-gradient(135deg, #10b981 0%, #047857 100%)"
+                keywords: "Vector Art, Adobe Illustrator, Clean lines",
+                text: "خطوط ریاضی تمیز، بدون پیکسل، رنگ‌های تخت.",
+                psych: "گرافیکی، شارپ، حرفه‌ای.",
+                prompt: "شهر شلوغ، وکتور آرت (Vector Art)، رنگ‌های زنده و خطوط تمیز.",
+                gradient: "linear-gradient(135deg, #4ade80 0%, #16a34a 100%)"
             },
             {
-                id: 11,
+                id: 29,
+                title: "Doodle Art",
+                faTitle: "هنر دودل",
+                icon: "fa-pen",
+                keywords: "Doodle art, Scribbles, Hand drawn icons",
+                text: "نقاشی‌های خطی بامزه، شلوغ و درهم.",
+                psych: "بازیگوش، خلاقانه، غیررسمی.",
+                prompt: "پرتره احاطه شده با دودل‌های کوچک (Doodle Art)، سیاه و سفید.",
+                gradient: "linear-gradient(135deg, #ffffff 0%, #d1d5db 100%)"
+            },
+            {
+                id: 30,
+                title: "Pop Art",
+                faTitle: "پاپ آرت",
+                icon: "fa-star",
+                keywords: "Pop Art, Comic dots, Vibrant contrast",
+                text: "رنگ‌های جیغ، کنتراست بالا، نقاط هافتون (مثل اندی وارهول).",
+                psych: "جسورانه، تبلیغاتی، رترو.",
+                prompt: "چهره زن، سبک پاپ آرت (Pop Art)، نقاط رنگی و خطوط ضخیم.",
+                gradient: "linear-gradient(135deg, #ef4444 0%, #facc15 100%)"
+            },
+            // --- EASTERN STYLE ---
+            {
+                id: 31,
+                title: "Anime Style",
+                faTitle: "سبک انیمه",
+                icon: "fa-tv",
+                keywords: "Anime style, Studio Ghibli, Makoto Shinkai",
+                text: "رنگ‌های غنی، پس‌زمینه‌های پرجزییات، کاراکترهای زیبا.",
+                psych: "احساسی، داستانی، ژاپنی.",
+                prompt: "دختر در ایستگاه قطار، سبک انیمه (Anime Style)، نورپردازی رویایی.",
+                gradient: "linear-gradient(135deg, #f472b6 0%, #c026d3 100%)"
+            },
+            {
+                id: 32,
+                title: "Manga Style",
+                faTitle: "سبک مانگا",
+                icon: "fa-book-open",
+                keywords: "Manga style, Black and white, Ink lines, Action lines",
+                text: "سیاه و سفید، خطوط هاشور، خطوط سرعت (Action lines).",
+                psych: "اکشن، دراماتیک، کمیک ژاپنی.",
+                prompt: "مبارزه سامورایی، سبک مانگا (Manga)، سیاه و سفید و خطوط سرعت.",
+                gradient: "linear-gradient(135deg, #ffffff 0%, #000000 100%)"
+            },
+            {
+                id: 33,
+                title: "Cel Shaded",
+                faTitle: "سایه‌زنی سل",
+                icon: "fa-pen-nib",
+                keywords: "Cel Shaded, Toon shading, Flat shadows",
+                text: "رندر سه بعدی که شبیه کارتون دو بعدی دیده می‌شود (سایه‌های تخت).",
+                psych: "فانتزی، گیمینگ (مثل Zelda).",
+                prompt: "شوالیه، رندر Cel Shaded، خط دور سیاه و رنگ‌های تخت.",
+                gradient: "linear-gradient(135deg, #fb923c 0%, #ea580c 100%)"
+            },
+            // --- TEXTURES (REAL) ---
+            {
+                id: 34,
+                title: "Skin Pores",
+                faTitle: "منافذ پوست",
+                icon: "fa-user",
+                keywords: "Skin pores, Imperfections, Texture",
+                text: "نمایش سوراخ‌های ریز پوست برای حذف حالت پلاستیکی.",
+                psych: "واقع‌گرایی محض، انسانیت.",
+                prompt: "کلوزآپ چهره، بافت دقیق منافذ پوست (Skin pores).",
+                gradient: "linear-gradient(135deg, #fca5a5 0%, #ef4444 100%)"
+            },
+            {
+                id: 35,
+                title: "Rusty / Weathered",
+                faTitle: "زنگ‌زده / فرسوده",
+                icon: "fa-wrench",
+                keywords: "Rusty, Weathered, Corroded, Peeling paint",
+                text: "فلز اکسید شده، رنگ‌های ریخته شده.",
+                psych: "قدمت، متروکه، پسا-آخرالزمانی.",
+                prompt: "ماشین قدیمی، بدنه زنگ‌زده (Rusty) و رنگ ریخته شده.",
+                gradient: "linear-gradient(135deg, #7c2d12 0%, #431407 100%)"
+            },
+            {
+                id: 36,
+                title: "Fabric Weave",
+                faTitle: "بافت پارچه",
+                icon: "fa-tshirt",
+                keywords: "Fabric weave, Knitted, Wool texture",
+                text: "تار و پود لباس، پرزهای نخی.",
+                psych: "گرما، لمس، کیفیت لباس.",
+                prompt: "شال گردن، بافت درشت پارچه (Fabric weave) و پرزها.",
+                gradient: "linear-gradient(135deg, #6d28d9 0%, #4c1d95 100%)"
+            },
+            {
+                id: 37,
+                title: "Gritty / Dirty",
+                faTitle: "خاکی و کثیف",
+                icon: "fa-shoe-prints",
+                keywords: "Gritty, Dirty, Muddy, Dust",
+                text: "سطوح آلوده به گل، خاک و گرد.",
+                psych: "جنگ، سختی، واقعیت خشن.",
+                prompt: "پوتین سرباز، گلی و کثیف (Dirty/Muddy)، بافت خشن.",
+                gradient: "linear-gradient(135deg, #57534e 0%, #292524 100%)"
+            },
+            // --- MATERIAL PROPERTIES ---
+            {
+                id: 38,
+                title: "Matte",
+                faTitle: "مات (Matte)",
+                icon: "fa-circle",
+                keywords: "Matte finish, Non-reflective, Smooth",
+                text: "سطحی که نور را بازتاب نمی‌دهد.",
+                psych: "نرم، مدرن، پلاستیکی یا گچی.",
+                prompt: "توپ سرامیکی، سطح مات (Matte finish) بدون انعکاس.",
+                gradient: "linear-gradient(135deg, #9ca3af 0%, #4b5563 100%)"
+            },
+            {
+                id: 39,
+                title: "Glossy / Wet",
+                faTitle: "براق / خیس",
+                icon: "fa-tint",
+                keywords: "Glossy, Wet surface, Reflective, Shiny",
+                text: "سطحی که مثل آینه نور را بازتاب می‌دهد یا خیس است.",
+                psych: "لوکس، تمیز، تازه، تکنولوژیک.",
+                prompt: "ماشین اسپرت، بدنه براق و خیس (Glossy/Wet)، بازتاب نور شهر.",
+                gradient: "linear-gradient(135deg, #1f2937 0%, #000000 100%)"
+            },
+            {
+                id: 40,
                 title: "Translucent",
-                faTitle: "نیمه‌شفاف (Translucent)",
+                faTitle: "نیمه‌شفاف",
                 icon: "fa-ghost",
                 keywords: "Translucent, Subsurface scattering, Wax, Jade",
-                text: "متریالی که نور از آن عبور می‌کند اما پشتش واضح نیست (مثل شمع، ژله، یا سنگ یشم).",
-                psych: "حس نرمی، ارگانیک بودن، مرموز بودن و لطافت.",
-                prompt: "مجسمه ساخته شده از سنگ یشم سبز، نیمه‌شفاف (Translucent)، نور از درون سنگ عبور کرده و می‌درخشد.",
-                gradient: "linear-gradient(135deg, #a7f3d0 0%, #059669 100%)"
+                text: "نور از آن رد می‌شود اما پشتش واضح نیست (مثل شمع/ژله).",
+                psych: "لطیف، ارگانیک، مرموز.",
+                prompt: "مجسمه مومی، متریال نیمه‌شفاف (Translucent)، درخشش درونی.",
+                gradient: "linear-gradient(135deg, #fef08a 0%, #facc15 100%)"
             },
             {
-                id: 12,
+                id: 41,
                 title: "Iridescent",
-                faTitle: "هفت‌رنگ (Iridescent)",
+                faTitle: "هفت‌رنگ / هولوگرافیک",
                 icon: "fa-rainbow",
-                keywords: "Iridescent, Holographic, Rainbow colors",
-                text: "سطحی که با تغییر زاویه دید، رنگش تغییر می‌کند (مثل حباب صابون یا پشت CD).",
-                psych: "حس جادویی، علمی-تخیلی، آینده‌نگرانه و فانتزی.",
-                prompt: "حباب صابون بزرگ، متریال Iridescent، بازتاب رنگ‌های رنگین‌کمانی و هولوگرافیک.",
-                gradient: "linear-gradient(135deg, #ec4899 0%, #8b5cf6 50%, #3b82f6 100%)"
+                keywords: "Iridescent, Holographic, Rainbow reflection",
+                text: "تغییر رنگ رنگین‌کمانی با تغییر زاویه دید.",
+                psych: "جادویی، آینده‌نگرانه، فانتزی.",
+                prompt: "کریستال جادویی، متریال هفت‌رنگ (Iridescent) و درخشان.",
+                gradient: "linear-gradient(135deg, #f472b6 0%, #22d3ee 100%)"
+            },
+            // --- ART TEXTURES ---
+            {
+                id: 42,
+                title: "Rough Paper",
+                faTitle: "کاغذ زبر",
+                icon: "fa-scroll",
+                keywords: "Rough paper texture, Watercolor paper, Grain",
+                text: "بافت دانه‌دار کاغذ آبرنگ یا قدیمی.",
+                psych: "سنتی، هنری، دستی.",
+                prompt: "نقاشی آبرنگ روی کاغذ بافت‌دار زبر (Rough paper texture).",
+                gradient: "linear-gradient(135deg, #e5e5e5 0%, #a3a3a3 100%)"
             },
             {
-                id: 13,
+                id: 43,
+                title: "Brush Strokes",
+                faTitle: "رد قلم‌مو",
+                icon: "fa-paint-brush",
+                keywords: "Visible brush strokes, Painterly",
+                text: "دیده شدن حرکت قلم‌مو روی بوم.",
+                psych: "نقاشی بودن، اثر دست هنرمند.",
+                prompt: "پرتره رنگ روغن، رد قلم‌موی واضح (Visible brush strokes).",
+                gradient: "linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%)"
+            },
+            // --- QUALITY ---
+            {
+                id: 44,
                 title: "Quality Keywords",
                 faTitle: "کلمات کلیدی کیفیت",
-                icon: "fa-star",
-                keywords: "8k Resolution, Sharp Focus, Highly Detailed, HDR",
-                text: "دستوراتی که به هوش مصنوعی می‌گویند تصویر را تار نکند و جزئیات را بالا ببرد.",
-                psych: "تضمین خروجی حرفه‌ای، شفاف و بدون نویز.",
-                prompt: "استفاده از 8k, Sharp Focus, Highly Detailed در انتهای هر پرامت برای افزایش کیفیت.",
+                icon: "fa-gem",
+                keywords: "8k, Sharp focus, HDR, Trending on ArtStation",
+                text: "دستورات جادویی برای افزایش وضوح و حرفه‌ای شدن خروجی.",
+                psych: "تضمین کیفیت و حذف نویز.",
+                prompt: "همیشه استفاده کنید: Highly detailed, 8k resolution, Sharp focus.",
                 gradient: "linear-gradient(135deg, #f59e0b 0%, #b45309 100%)"
-            },
-            {
-                id: 14,
-                title: "Unreal Engine 5",
-                faTitle: "آنریل انجین (Unreal Engine)",
-                icon: "fa-gamepad",
-                keywords: "Unreal Engine 5, Real-time rendering, 3D Environment",
-                text: "موتور ساخت بازی که برای خلق محیط‌های سه بعدی بسیار واقعی و با جزئیات معماری بالا استفاده می‌شود.",
-                psych: "فضاسازی حماسی، معماری دقیق، نورپردازی محیطی و گیمینگ.",
-                prompt: "معبد باستانی در جنگل، رندر شده با Unreal Engine 5، جزئیات دیوانه‌وار محیطی و نورپردازی واقع‌گرایانه.",
-                gradient: "linear-gradient(135deg, #000000 0%, #374151 100%)"
-            },
-            {
-                id: 15,
-                title: "Pop Art",
-                faTitle: "پاپ آرت (Pop Art)",
-                icon: "fa-bolt",
-                keywords: "Pop Art, Comic style, Halftone dots, Vibrant",
-                text: "سبک هنری دهه ۶۰، استفاده از رنگ‌های جیغ، خطوط ضخیم و نقاط کمیک بوکی (Halftone).",
-                psych: "پرانرژی، جوان‌پسند، جسورانه و نوستالژیک.",
-                prompt: "پرتره مردی با عینک آفتابی، سبک پاپ آرت (Pop Art)، رنگ‌های نئونی جیغ و نقاط هافتون روی پوست.",
-                gradient: "linear-gradient(135deg, #facc15 0%, #ef4444 100%)"
-            },
-            {
-                id: 16,
-                title: "Trending on ArtStation",
-                faTitle: "محبوب در آرت‌ستیشن",
-                icon: "fa-fire",
-                keywords: "Trending on ArtStation, Polished, Digital Art",
-                text: "یک دستور جادویی! به هوش مصنوعی می‌گوید: «مثل حرفه‌ای‌ترین هنرمندان دیجیتال نقاشی کن».",
-                psych: "تصویر نهایی پولیش خورده، تمیز و با ترکیب‌بندی هنری خواهد بود.",
-                prompt: "افزودن Trending on ArtStation به انتهای پرامت برای دستیابی به استایل حرفه‌ای.",
-                gradient: "linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%)"
             }
         ];
 
         const allQuizQuestions = [
-            { question: "اگر بخواهید فضایی «غمگین، واقعی و فرسوده» بسازید، از کدام تکنیک رنگی استفاده می‌کنید؟", correct: 2, options: ["Vibrant Colors", "Teal & Orange", "Desaturated (رنگ‌زدایی)", "Sepia"] },
-            { question: "کدام موتور رندر برای خلق متریال‌های «شفاف، شیشه‌ای و مایع» با کیفیت خیره‌کننده معروف است؟", correct: 1, options: ["Unreal Engine 5", "Octane Render", "Vector Art", "Low Poly"] },
-            { question: "تفاوت اصلی متریال «Translucent» و «Transparent» در چیست؟", correct: 3, options: ["تفاوتی ندارند", "Translucent مثل شیشه شفاف است، Transparent مثل دیوار است", "Translucent نور را بازتاب می‌دهد، Transparent نور را جذب می‌کند", "Translucent نور را عبور می‌دهد اما مات است (مثل شمع/ژله)، اما Transparent کاملاً شفاف است"] },
-            { question: "برای خلق یک فضای «اکشن و سینمایی مدرن» (مثل فیلم‌های ترانسفورمرز)، کدام پالت رنگی استاندارد است؟", correct: 0, options: ["Teal & Orange (سبز و نارنجی)", "Sepia (قهوه‌ای)", "Black & White", "Pastel Colors"] },
-            { question: "سبک «Cel Shaded» چه کاری با یک تصویر سه بعدی می‌کند؟", correct: 1, options: ["آن را واقع‌گرایانه (Photorealistic) می‌کند", "آن را تخت و شبیه انیمه/کارتون (2D) نشان می‌دهد", "آن را شطرنجی می‌کند", "آن را سیاه و سفید می‌کند"] },
-            { question: "کدام کلمه کلیدی برای نمایش «جزئیات در تاریک‌ترین سایه‌ها و روشن‌ترین نقاط» تصویر استفاده می‌شود؟", correct: 2, options: ["Sharp Focus", "8k Resolution", "HDR (High Dynamic Range)", "Bokeh"] },
-            { question: "اگر بخواهید تصویر شما شبیه «نقاشی‌های رنگ روغن با بافت غلیظ و برجسته» باشد، چه کلمه‌ای می‌نویسید؟", correct: 0, options: ["Impasto", "Watercolor", "Pencil Sketch", "Vector Art"] },
-            { question: "ساعت آبی (Blue Hour) چه حس روان‌شناختی به تصویر می‌دهد؟", correct: 3, options: ["گرما و امید", "انرژی و اکشن", "ترس و وحشت", "سرما، تنهایی و رازآلودگی"] },
-            { question: "کدام سبک هنری با «خطوط ضخیم مشکی، رنگ‌های جیغ و نقاط هافتون» شناخته می‌شود؟", correct: 2, options: ["Doodle Art", "Manga", "Pop Art", "Flat Design"] },
-            { question: "تکنیک «Volumetric Lighting» (نور حجمی) برای چه منظوری استفاده می‌شود؟", correct: 1, options: ["برای روشن کردن چهره", "برای دیدن ستون‌های نور در هوا (اتمسفر حماسی/روحانی)", "برای حذف سایه‌ها", "برای رنگی کردن نور"] },
-            { question: "متریال «Iridescent» یا «Holographic» چه ویژگی خاصی دارد؟", correct: 0, options: ["با تغییر زاویه دید، رنگ‌های رنگین‌کمانی نشان می‌دهد", "کاملاً شفاف و بی‌رنگ است", "بافتی زبر و خشن دارد", "نور را جذب می‌کند"] },
-            { question: "سبک «Low Poly» یادآور چه فضایی است؟", correct: 3, options: ["نقاشی کلاسیک", "فیلم‌های ترسناک", "عکاسی مستند", "بازی‌های ویدیویی قدیمی، اوریگامی و اشکال هندسی ساده"] },
-            { question: "تفاوت «Vector Art» با نقاشی‌های دیگر چیست؟", correct: 1, options: ["بسیار پرجزییات و شلوغ است", "از خطوط ریاضی، رنگ‌های تخت و بدون گرادینت/پیکسل ساخته شده", "سایه‌های بسیار نرم و رئال دارد", "همیشه سیاه و سفید است"] },
-            { question: "عبارت «Trending on ArtStation» در پرامت چه تاثیری دارد؟", correct: 2, options: ["تصویر را کارتونی می‌کند", "تصویر را قدیمی می‌کند", "به تصویر ظاهری حرفه‌ای، پولیش‌خورده و هنری می‌دهد", "تاثیری ندارد"] },
-            { question: "برای خلق موجودات فانتزی در جنگل شبانه که از خودشان نور می‌دهند، از چه کلمه‌ای استفاده می‌کنیم؟", correct: 0, options: ["Bioluminescence", "Volumetric Lighting", "Rim Light", "Golden Hour"] },
-            { question: "کدام بافت (Texture) برای نشان دادن «قدمت و فرسودگی» روی فلزات استفاده می‌شود؟", correct: 2, options: ["Glossy (براق)", "Matte (مات)", "Rusty/Weathered (زنگ‌زده/فرسوده)", "Translucent (نیمه‌شفاف)"] },
-            { question: "تفاوت «Soft Light» (فصل قبل) با «Blue Hour» (این فصل) در چیست؟", correct: 1, options: ["هیچ تفاوتی ندارند", "Soft Light به کیفیت سایه‌ها (نرم) اشاره دارد، Blue Hour به زمان و دمای رنگ (سرد/آبی)", "Soft Light فقط برای فضای داخلی است", "Blue Hour سایه ندارد"] },
-            { question: "کدام سبک برای طراحی آیکون‌ها و گرافیک‌های وب مدرن و تمیز مناسب‌تر است؟", correct: 3, options: ["Impasto", "Hyper-realistic", "Doodle Art", "Flat Design / Vector Art"] },
-            { question: "اگر بخواهیم حس «نوستالژی و خاطره قدیمی» را القا کنیم، کدام فیلتر رنگی مناسب است؟", correct: 0, options: ["Sepia / Vintage", "Teal & Orange", "Vibrant Colors", "Black & White"] },
-            { question: "موتور «Unreal Engine 5» معمولاً برای چه نوع تصاویری در پرامت استفاده می‌شود؟", correct: 2, options: ["پرتره آتلیه‌ای", "نقاشی آبرنگ", "محیط‌های سه بعدی بزرگ، حماسی و با جزئیات معماری دقیق", "طراحی لوگو"] }
+            { question: "کدام نورپردازی برای نشان دادن «واقعیت خشن، گرما و خشکی» در بیابان مناسب است؟", correct: 1, options: ["Golden Hour", "Noon / Midday", "Blue Hour", "Moonlight"] },
+            { question: "برای خلق فضایی «جادویی و ماورایی» در آسمان شب قطبی، از چه کلمه‌ای استفاده می‌کنید؟", correct: 3, options: ["Volumetric Lighting", "Bioluminescence", "Teal & Orange", "Aurora Borealis (شفق قطبی)"] },
+            { question: "تفاوت متریال «Translucent» و «Transparent» چیست؟", correct: 2, options: ["یکی هستند", "Transparent نور را جذب می‌کند", "Translucent نور را عبور می‌دهد اما مات است (مثل شمع)، Transparent کاملاً شفاف است (شیشه)", "Translucent برای فلزات است"] },
+            { question: "کدام سبک هنری با «نقاط کمیک‌بوکی، رنگ‌های جیغ و خطوط ضخیم» شناخته می‌شود؟", correct: 0, options: ["Pop Art", "Doodle Art", "Impasto", "Vector Art"] },
+            { question: "برای اینکه پوست کاراکتر «زنده و انسانی» به نظر برسد و پلاستیکی نباشد، کدام کلیدواژه حیاتی است؟", correct: 1, options: ["Glossy Skin", "Skin Pores (منافذ پوست)", "Matte Skin", "Smooth Skin"] },
+            { question: "موتور «Unreal Engine 5» برای چه نوع تصاویری پیشنهاد می‌شود؟", correct: 2, options: ["نقاشی آبرنگ", "پرتره استودیویی ساده", "محیط‌های سه بعدی حماسی، معماری دقیق و نورپردازی گیمینگ", "لوگوی تخت"] },
+            { question: "اگر بخواهیم حس «غم، واقع‌گرایی تلخ و جنگی» را القا کنیم، پالت رنگی ما چیست؟", correct: 3, options: ["Vibrant Colors", "Teal & Orange", "Pastel", "Desaturated (رنگ‌زدایی)"] },
+            { question: "«Volumetric Lighting» یا God Rays چه تاثیری در تصویر دارد؟", correct: 0, options: ["دیدن ستون‌های نور در هوا (اتمسفر حماسی/روحانی)", "افزایش وضوح چهره", "تغییر رنگ لباس", "حذف سایه‌ها"] },
+            { question: "کدام سبک رندر، مدل‌های سه بعدی را شبیه «کارتون‌های دو بعدی» (مثل انیمه) نشان می‌دهد؟", correct: 1, options: ["Octane Render", "Cel Shaded", "Hyper-realistic", "Low Poly"] },
+            { question: "تکنیک «Impasto» در نقاشی به چه معناست؟", correct: 2, options: ["رنگ‌های رقیق و آبکی", "طراحی با مداد", "استفاده از لایه‌های ضخیم و برجسته رنگ (رد قلم‌مو)", "نقاشی دیجیتال تخت"] },
+            { question: "ساعت آبی (Blue Hour) چه زمانی است و چه حسی دارد؟", correct: 3, options: ["ظهر، حس گرما", "نیمه شب، حس ترس", "طلوع، حس انرژی", "گرگ‌ومیش (قبل طلوع/بعد غروب)، حس سرما و آرامش"] },
+            { question: "برای طراحی «آیکون یا گرافیک وب مدرن» بدون پیکسل و گرادینت، کدام سبک عالی است؟", correct: 0, options: ["Vector Art / Flat Design", "Oil Painting", "Hyper-realistic", "Doodle Art"] },
+            { question: "متریال «Iridescent» (هفت‌رنگ) چه ویژگی خاصی دارد؟", correct: 1, options: ["کاملاً سیاه است", "با تغییر زاویه دید، رنگ‌های رنگین‌کمانی و هولوگرافیک نشان می‌دهد", "نور را عبور نمی‌دهد", "بافت زبر و خشن دارد"] },
+            { question: "کلمه کلیدی «Trending on ArtStation» چه کمکی به پرامت می‌کند؟", correct: 2, options: ["تصویر را سیاه و سفید می‌کند", "تصویر را پیکسلی می‌کند", "به تصویر استایل حرفه‌ای، پولیش‌خورده و هنری (Digital Art) می‌دهد", "تاثیری ندارد"] },
+            { question: "سبک «Low Poly» یادآور چیست؟", correct: 3, options: ["فیلم‌های هالیوودی", "نقاشی رنسانس", "عکس مستند", "بازی‌های ویدیویی قدیمی، اوریگامی و احجام هندسی"] },
+            { question: "تفاوت «Soft Light» (فصل قبل) و «Blue Hour» (این فصل) چیست؟", correct: 0, options: ["Soft Light کیفیت سایه است (نرم)، Blue Hour زمان و دمای رنگ است (سرد)", "هیچ تفاوتی ندارند", "Blue Hour سایه ندارد", "Soft Light فقط زرد است"] },
+            { question: "کدام بافت برای نشان دادن «قدمت، خرابی و دنیای پسا-آخرالزمانی» روی فلزات عالی است؟", correct: 1, options: ["Matte", "Rusty / Weathered (زنگ‌زده)", "Glossy", "Translucent"] },
+            { question: "نور «Bioluminescence» در کجا یافت می‌شود؟", correct: 2, options: ["در لامپ‌های نئون", "در نور خورشید", "نور طبیعی موجودات زنده (قارچ، ماهی) در شب", "در آتش"] },
+            { question: "اگر بخواهیم حس «نوستالژی و عکس‌های قدیمی آلبوم» را بسازیم، از چه فیلتری استفاده می‌کنیم؟", correct: 3, options: ["Teal & Orange", "Vibrant", "Neon", "Sepia / Vintage"] },
+            { question: "«Cinematic Still» به هوش مصنوعی می‌گوید تصویر شبیه چه چیزی باشد؟", correct: 0, options: ["یک فریم پاز شده از یک فیلم سینمایی با کیفیت", "یک نقاشی انتزاعی", "یک عکس سلفی موبایل", "یک طرح اولیه"] }
         ];
 
         let quizQuestions = [];
